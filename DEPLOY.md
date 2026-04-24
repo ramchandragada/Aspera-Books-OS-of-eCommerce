@@ -24,10 +24,10 @@ You need:
 
    | Name | Value | Notes |
    |---|---|---|
-   | `NEXT_PUBLIC_SITE_URL` | `https://<your-vercel-url>` | e.g. `https://gstco-books.vercel.app` at first, change once you attach a domain |
+   | `NEXT_PUBLIC_SITE_URL` | `https://vkyc.co` | or the Vercel preview URL until DNS is pointed |
    | `NEXT_PUBLIC_PHONE` | `+919860114104` | already defaulted in code, only override if it changes |
    | `NEXT_PUBLIC_WHATSAPP` | `919860114104` | same |
-   | `NEXT_PUBLIC_EMAIL` | `hello@yourdomain.com` | |
+   | `NEXT_PUBLIC_EMAIL` | `hello@vkyc.co` | |
 
    **Optional but recommended:**
 
@@ -50,7 +50,21 @@ You need:
    - `/resources/gst-suspended-what-to-do` renders the blog post.
    - `/sitemap.xml` shows all 10 + 3 URLs.
 
-7. **Attach your custom domain** (once decided): Project → Settings → Domains → Add. Update `NEXT_PUBLIC_SITE_URL` to match, then redeploy from the Deployments tab.
+7. **Attach the vkyc.co domain.**
+   - Project → Settings → Domains → Add → enter `vkyc.co`.
+   - Vercel will show you DNS records to add at your registrar. Two options:
+     - **Apex + www (recommended):** add an `A` record on `vkyc.co` pointing
+       to `76.76.21.21`, and a `CNAME` on `www.vkyc.co` pointing to
+       `cname.vercel-dns.com`. Mark the apex as the primary; Vercel auto-redirects
+       `www` to it.
+     - **Nameserver delegation:** change nameservers to Vercel's — simplest,
+       but Vercel then controls all DNS for the domain.
+   - Wait for DNS to propagate (usually under 10 minutes; TTL depends on registrar).
+   - Vercel provisions a Let's Encrypt cert automatically.
+   - In **Project → Settings → Environment Variables**, update `NEXT_PUBLIC_SITE_URL`
+     to `https://vkyc.co`. Redeploy from the **Deployments** tab (three-dot menu
+     on the latest deployment → Redeploy) so the new env var is baked into static
+     pages (sitemap, canonicals, OG).
 
 ## Path B — Vercel CLI
 

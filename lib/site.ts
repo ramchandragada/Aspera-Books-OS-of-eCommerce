@@ -3,11 +3,11 @@ export const site = {
   legalName: "Aspera Technologies Pvt Ltd",
   parent: "thegstco.com",
   tagline: "Books, GST filing, and local CA support for India's e-commerce sellers.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://gstcobooks.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://vkyc.co",
   phone: process.env.NEXT_PUBLIC_PHONE ?? "+919860114104",
   phoneDisplay: "+91 98601 14104",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "919860114104",
-  email: process.env.NEXT_PUBLIC_EMAIL ?? "hello@gstcobooks.com",
+  email: process.env.NEXT_PUBLIC_EMAIL ?? "hello@vkyc.co",
   stats: {
     sellers: 6000,
     gstins: 35000,
