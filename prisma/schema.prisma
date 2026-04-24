@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Situation {
+  FINE
+  NOTICE
+  SUSPENDED
+}
+
+enum LeadSource {
+  HOMEPAGE
+  PRICING
+  RESCUE
+  SERVICE_PAGE
+  CONTACT
+  BLOG
+  OTHER
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  CONVERTED
+  LOST
+}
+
+model Lead {
+  id                String     @id @default(cuid())
+  name              String
+  phone             String
+  email             String?
+  situation         Situation
+  numberOfGstins    Int        @default(1)
+  marketplaces      String[]   @default([])
+  recommendedTier   String?
+  preferredTime     String?
+  source            LeadSource @default(HOMEPAGE)
+  pageUrl           String?
+  utmSource         String?
+  utmMedium         String?
+  utmCampaign       String?
+  status            LeadStatus @default(NEW)
+  notes             String?
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+
+  @@index([createdAt])
+  @@index([status])
+  @@index([phone])
+}
+
+enum PaymentStatus {
+  CREATED
+  AUTHORIZED
+  CAPTURED
+  FAILED
+  REFUNDED
+}
+
+model Payment {
+  id                String        @id @default(cuid())
+  leadId            String?
+  razorpayOrderId   String        @unique
+  razorpayPaymentId String?       @unique
+  amount            Int
+  currency          String        @default("INR")
+  status            PaymentStatus @default(CREATED)
+  product           String
+  metadata          Json?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+}
